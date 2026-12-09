@@ -243,11 +243,18 @@ steps.forEach(s => stepIO.observe(s));
    ========================================================= */
 const nav = $('#nav'), bar = $('#bar'), heroMedia = $('[data-hero-media]'), heroTitle = $('.hero__title');
 const hs = $('[data-hscroll]'), track = $('[data-htrack]'), par = $$('[data-parallax]'), bookSec = $('#visit'), v1 = $('.visit1');
-let lastY = 0, vh = innerHeight, ticking = false, hDist = 0, vel = 0;
+let lastY = 0, vh = innerHeight, ticking = false, hDist = 0, vel = 0, stops = null;
 
 function measure() {
   vh = innerHeight; fit();
-  hDist = Math.max(0, track.scrollWidth - innerWidth); hs.style.height = (vh + hDist + vh * 0.4) + 'px';
+  hDist = Math.max(0, track.scrollWidth - innerWidth);
+  if (wide.matches) { stops = null; hs.style.height = (vh + hDist + vh * 0.4) + 'px'; }
+  else {
+    // phones: stop on each photo, centred, before sliding to the next
+    const tl = track.getBoundingClientRect().left;
+    stops = [0, ...$$('.shot', track).map(s => { const r = s.getBoundingClientRect(); return Math.min(hDist, Math.max(0, r.left - tl + r.width / 2 - innerWidth / 2)); }), hDist];
+    hs.style.height = (vh + (stops.length - 1) * vh * 0.95 + vh * 0.4) + 'px';
+  }
   update();
 }
 function update() {
@@ -261,7 +268,14 @@ function update() {
   lastY = y;
 
   { const r = hs.getBoundingClientRect();
-    track.style.transform = `translate3d(${-clamp((-r.top - vh * 0.2) / hDist) * hDist}px,0,0)`; }
+    let x;
+    if (stops) {
+      const n = stops.length - 1, t = clamp((-r.top - vh * 0.2) / (r.height - vh * 1.4)) * n;
+      const i = Math.min(n - 1, Math.floor(t)), f = t - i;
+      const e = f < 0.55 ? 0 : (k => k * k * (3 - 2 * k))((f - 0.55) / 0.45);
+      x = stops[i] + (stops[i + 1] - stops[i]) * e;
+    } else x = clamp((-r.top - vh * 0.2) / hDist) * hDist;
+    track.style.transform = `translate3d(${-x}px,0,0)`; }
   if (calm) return;
   if (y < vh * 1.2) {
     heroMedia.style.transform = `translate3d(0,${y * 0.1}px,0)`;
@@ -312,3 +326,4 @@ const start = () => { measure(); document.body.classList.add('is-loaded'); };
 (document.fonts?.ready || Promise.resolve()).then(start);
 setTimeout(start, 1200);
 addEventListener('load', measure);
+document.fonts?.ready.then(measure);
