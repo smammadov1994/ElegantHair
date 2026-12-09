@@ -134,17 +134,12 @@ grid.addEventListener('click', e => {
 });
 $('#dClose').onclick = () => drawer.close();
 drawer.addEventListener('click', e => { if (e.target === drawer) drawer.close(); });
-/* booking: opens her Square booking page (in a new tab, straight to the service when we know it);
+/* booking: book links open her Square booking page in a new tab (straight to the service when we know it);
    "consult" opens the text-Marta form instead. Square won't run inside an iframe, so no in-page panel. */
 const alt = $('#bookAlt');
 function bookingUrl(name) {
   const s = SERVICES.find(x => x.n === name);
   return SITE.booking + '/services' + (s && s.sq ? '/' + s.sq : '');
-}
-function openBooking(name) {
-  if (drawer.open) drawer.close();
-  const url = bookingUrl(name);
-  if (!window.open(url, '_blank', 'noopener')) location.href = url;
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-pick], [data-book], a[href="#book"]'); if (!a || a.closest('#bookAlt')) return;
@@ -156,8 +151,9 @@ document.addEventListener('click', e => {
     $('#book').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     return;
   }
-  e.preventDefault();
-  openBooking(pick);
+  // a real link click (not window.open), so pop-up blockers leave it alone
+  a.href = bookingUrl(pick); a.target = '_blank'; a.rel = 'noopener';
+  if (drawer.open) setTimeout(() => drawer.close(), 0);
 });
 
 /* =========================================================
