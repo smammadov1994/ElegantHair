@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location — Elegant Hair, Suite 119, Phenix Salon Suites, Dallas</title>
+<meta name="description" content="Find Elegant Hair: Suite 119 inside Phenix Salon Suites, 18216 Preston Rd, Dallas, TX 75252. Directions, map and photos of the salon.">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .nav{color:var(--ink);background:rgba(251,250,247,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+  .nav .btn--nav{background:var(--ink);color:var(--paper)}
+
+  .loc{padding:clamp(130px,14vw,200px) 0 clamp(70px,9vw,140px)}
+  .loc__head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;margin-bottom:clamp(40px,5vw,80px)}
+  .loc__head .display{font-size:clamp(64px,13vw,230px);line-height:.82}
+  .loc__head p{max-width:30ch;color:var(--muted);font-size:clamp(16px,1.2vw,19px);margin:0 0 .6em}
+  .loc__grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,72px);align-items:stretch}
+  .loc__info{display:flex;flex-direction:column;gap:clamp(26px,3vw,40px);border-top:1px solid var(--line);padding-top:26px}
+  .loc__info dt{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;color:var(--clay);margin-bottom:8px}
+  .loc__info dd{margin:0;font-size:clamp(19px,1.6vw,26px);line-height:1.3}
+  .loc__info dd small{display:block;font-size:15px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .loc__btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn--ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .btn--ghost:hover{color:var(--paper)}
+  .loc__map{position:relative;min-height:440px;background:var(--mist);overflow:hidden}
+  .loc__map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.85) contrast(1.05)}
+
+  .how{margin-top:clamp(56px,7vw,110px);display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+  .how li{list-style:none;border-top:1px solid var(--ink);padding-top:18px}
+  .how b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,2.4vw,40px);color:var(--clay);line-height:1;margin-bottom:12px}
+  .how h3{font-stretch:118%;font-weight:600;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(20px,1.7vw,26px);margin:0 0 8px}
+  .how p{margin:0;color:var(--muted);max-width:34ch}
+
+  .gal{background:var(--slate);color:var(--paper);padding:clamp(80px,10vw,150px) 0}
+  .gal .eyebrow span{color:#DF9266}
+  .gal__head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(36px,4vw,64px)}
+  .gal__head .display{font-size:clamp(48px,8vw,150px)}
+  .gal__head p{max-width:32ch;opacity:.75;margin:0 0 .6em}
+  .gal__grid{columns:3;column-gap:18px}
+  .gal__item{break-inside:avoid;margin:0 0 18px;display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:zoom-in}
+  .gal__item span{display:block;overflow:hidden}
+  .gal__item img{display:block;width:100%;height:auto;transition:transform 1s var(--ease-out),filter .4s;filter:saturate(.9)}
+  .gal__item:hover img{transform:scale(1.035);filter:none}
+  .gal__item:focus-visible{outline:2px solid #DF9266;outline-offset:4px}
+  .gal__item em{display:flex;gap:10px;font-style:normal;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:500;margin-top:10px;opacity:.85}
+  .gal__item em i{font-style:normal;color:#DF9266}
+
+  .lb{border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:rgba(17,23,24,.96);color:var(--paper)}
+  .lb::backdrop{background:rgba(17,23,24,.6)}
+  .lb[open]{display:grid;grid-template-rows:auto 1fr auto}
+  .lb__top,.lb__bot{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);font-size:13px;letter-spacing:.07em;text-transform:uppercase}
+  .lb__fig{margin:0;display:grid;place-items:center;min-height:0;padding:0 var(--pad)}
+  .lb__fig img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain}
+  .lb button{background:none;border:1px solid rgba(253,253,252,.35);color:inherit;min-height:44px;min-width:44px;padding:0 18px;font:inherit;cursor:pointer}
+  .lb button:hover{border-color:var(--paper)}
+
+  @media (max-width:900px){
+    .loc__head,.loc__grid,.how{grid-template-columns:1fr}
+    .loc__map{min-height:340px}
+    .gal__grid{columns:2;column-gap:12px}.gal__item{margin-bottom:12px}
+    .gal__head{flex-direction:column;align-items:start}
+  }
+  @media (max-width:560px){.gal__grid{columns:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav is-solid" id="nav">
+  <div class="wrap nav__in">
+    <a class="mark" href="index.html" aria-label="Elegant Hair, home"><span class="mark__b">(</span>Elegant<span class="mark__b">)</span> Hair</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#story">Story</a>
+      <a href="location.html" class="is-here" aria-current="page">Location</a>
+      <a href="index.html#visit">Visit</a>
+    </nav>
+    <a class="btn btn--nav" href="index.html#book">Book an appointment</a>
+    <button class="nav__menu" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobile">
+    <a href="index.html#services"><small>01</small>Services</a>
+    <a href="index.html#work"><small>02</small>Work</a>
+    <a href="index.html#story"><small>03</small>Story</a>
+    <a href="location.html"><small>04</small>Location</a>
+    <a href="index.html#visit"><small>05</small>Visit</a>
+    <a href="index.html#book"><small>06</small>Book</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<section class="loc">
+  <div class="wrap">
+    <div class="loc__head">
+      <div>
+        <p class="eyebrow"><span>(Location)</span> Dallas, TX</p>
+        <h1 class="display">Find <em>us</em></h1>
+      </div>
+      <p>Marta's suite is inside Phenix Salon Suites on Preston Road, a quiet private room rather than a busy salon floor.</p>
+    </div>
+
+    <div class="loc__grid">
+      <dl class="loc__info">
+        <div><dt>Address</dt><dd>Elegant Hair, Suite 119<br>Phenix Salon Suites<br>18216 Preston Rd<br>Dallas, TX 75252</dd></div>
+        <div><dt>Call or text Marta</dt><dd><a class="ulink" href="tel:+12035500563">(203) 550-0563</a><small>Text is easiest. Say what you'd like done and a day that suits you.</small></dd></div>
+        <div class="loc__btns">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=18216+Preston+Rd+Suite+119+Dallas+TX+75252" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn--ghost" href="index.html#book">Book an appointment</a>
+        </div>
+      </dl>
+      <div class="loc__map">
+        <iframe title="Map showing 18216 Preston Rd, Dallas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=18216+Preston+Rd,+Dallas,+TX+75252&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </div>
+
+    <ol class="how">
+      <li><b>01</b><h3>Look for the sign</h3><p>The lit Phenix Salon Suites sign above a row of glass doors on Preston Road.</p></li>
+      <li><b>02</b><h3>Come in at B-3</h3><p>Use the double glass doors marked B-3 under the sign.</p></li>
+      <li><b>03</b><h3>Find Suite 119</h3><p>Inside, past the front desk and water wall, follow the suite numbers to 119.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="gal" aria-labelledby="galTitle">
+  <div class="wrap">
+    <div class="gal__head">
+      <div>
+        <p class="eyebrow"><span>(Gallery)</span> The building</p>
+        <h2 class="display" id="galTitle">Inside <em>Phenix</em></h2>
+      </div>
+      <p>So you know the place when you get there. Tap a photo to see it larger.</p>
+    </div>
+    <div class="gal__grid" id="gal">
+      <button class="gal__item" data-full="assets/real/storefront.jpg"><span><img src="assets/img/loc-storefront.jpg" alt="Phenix Salon Suites storefront at night, lit sign above glass doors marked B-3" loading="lazy" width="1200" height="1600"></span><em><i>01</i>The front door</em></button>
+      <button class="gal__item" data-full="assets/real/front-desk-water-wall.jpg"><span><img src="assets/img/loc-desk.jpg" alt="Wooden front desk beside a stone-framed water wall" loading="lazy" width="1200" height="1600"></span><em><i>02</i>Front desk</em></button>
+      <button class="gal__item" data-full="assets/real/water-wall.jpg"><span><img src="assets/img/loc-water-wall.jpg" alt="Water wall etched with the Phenix Salon Suites name, framed in stacked stone and a wooden beam" loading="lazy" width="1200" height="1600"></span><em><i>03</i>Water wall</em></button>
+      <button class="gal__item" data-full="assets/real/storefront-steps.jpg"><span><img src="assets/img/loc-sign.jpg" alt="The backlit Phenix Salon Suites sign seen from the front steps" loading="lazy" width="1200" height="1600"></span><em><i>04</i>The sign to look for</em></button>
+      <button class="gal__item" data-full="assets/real/lobby-door.jpg"><span><img src="assets/img/loc-lobby.jpg" alt="Lobby just inside the entrance, with the Phenix doormat and front desk" loading="lazy" width="1200" height="1600"></span><em><i>05</i>Lobby</em></button>
+      <button class="gal__item" data-full="assets/real/water-wall-purple-desk.jpg"><span><img src="assets/img/loc-desk-glow.jpg" alt="Front desk lit purple beside the water wall" loading="lazy" width="1200" height="1600"></span><em><i>06</i>Reception</em></button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <div class="lb__top"><span id="lbCap"></span><button id="lbClose">Close</button></div>
+  <figure class="lb__fig"><img id="lbImg" alt=""></figure>
+  <div class="lb__bot"><button id="lbPrev" aria-label="Previous photo">Prev</button><span id="lbNum"></span><button id="lbNext" aria-label="Next photo">Next</button></div>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap foot__top">
+    <p class="foot__line">Look beautiful. Feel confident.<br>Suite 119, Phenix Salon Suites.</p>
+    <nav aria-label="Footer"><a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="index.html#story">Story</a><a href="location.html">Location</a><a href="index.html#visit">Visit</a></nav>
+    <a class="ulink ulink--s" href="#main">Back to top</a>
+  </div>
+  <div class="wrap foot__base"><span>© <span id="yr">2026</span> Elegant Hair · Marta</span><span>18216 Preston Rd, Suite 119, Dallas, TX 75252</span></div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* mobile menu */
+  const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
+  function setMenu(open) {
+    menu.hidden = false; menu.classList.toggle('is-open', open); document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open); menuBtn.textContent = open ? 'Close' : 'Menu';
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menuBtn.onclick = () => setMenu(!menu.classList.contains('is-open'));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+
+  /* gallery lightbox */
+  const items = [...document.querySelectorAll('.gal__item')];
+  const lb = document.getElementById('lb'), img = document.getElementById('lbImg');
+  let at = 0;
+  function show(i) {
+    at = (i + items.length) % items.length;
+    const it = items[at], thumb = it.querySelector('img');
+    img.src = it.dataset.full; img.alt = thumb.alt;
+    document.getElementById('lbCap').textContent = it.querySelector('em').lastChild.textContent;
+    document.getElementById('lbNum').textContent = `${at + 1} / ${items.length}`;
+  }
+  items.forEach((it, i) => it.addEventListener('click', () => { show(i); lb.showModal(); }));
+  document.getElementById('lbClose').onclick = () => lb.close();
+  document.getElementById('lbPrev').onclick = () => show(at - 1);
+  document.getElementById('lbNext').onclick = () => show(at + 1);
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb__fig')) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+  lb.addEventListener('close', () => items[at].focus());
+</script>
+</body>
+</html>

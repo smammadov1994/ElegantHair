@@ -1,0 +1,25 @@
+# local tooling
+.claude/
+.DS_Store
+
+# image working files (originals, rejected drafts, Codex logs)
+assets/raw/
+assets/raw-v1/
+assets/raw-v2-work/
+assets/raw-v2-stylist/
+assets/raw-v3-visit/
+
+# images the site no longer uses
+assets/img/07-cat-styling.jpg
+assets/img/16-portrait.jpg
+assets/img/17-space-front.jpg
+assets/img/18-space-waterwall.jpg
+assets/img/19-space-sign.jpg
+assets/img/20-space-desk.jpg
+assets/img/21-space-lobby.jpg
+assets/img/26-band.jpg
+assets/real/directory.jpg
+assets/real/front-desk-blurry.jpg
+assets/real/water-wall-reflection.jpg
+assets/real/marta.jpg
+assets/real/marta-cutout.png
