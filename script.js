@@ -9,11 +9,12 @@ const SITE = {
   city: 'Dallas',
   phone: '(203) 550-0563',
   instagram: '',   // handle without @
-  email: ''        // where booking requests should go
+  email: '',       // where booking requests should go
+  booking: 'https://book.squareup.com/appointments/gkcf3pbfjyxh00/location/L6MQ8P9DFE6GV' // her Square booking page
 };
 const FALLBACK = { name: 'Her Name', salon: 'Salon Name', street: 'Street name', city: 'City', phone: 'Phone number', instagram: '@handle' };
 
-/* Services and prices from her list (Dec 2026). No times given, so none are shown. */
+/* Services and prices from her list (Dec 2026). sq = the service's id on her Square booking page. */
 const CATS = [
   { id: 'cuts', name: 'Cuts', slot: '05', file: '05-cat-cuts.jpg', label: 'Category · cuts', blurb: 'Haircuts for women and men, and a shampoo and blow-dry on its own.' },
   { id: 'colour', name: 'Color', slot: '06', file: '06-cat-colour.jpg', label: 'Category · color', blurb: 'Root touch-ups, all-over color and a gloss to refresh it between appointments.' },
@@ -21,23 +22,23 @@ const CATS = [
   { id: 'care', name: 'Care & wax', slot: '08', file: '08-cat-care.jpg', label: 'Category · care & waxing', blurb: 'A conditioning treatment for your hair, and quick facial waxing.' }
 ];
 const SERVICES = [
-  { c: 'cuts', n: "Women's haircut", p: '$50', t: '', d: 'A cut shaped to how your hair falls.', f: 'A reshape or a regular trim.', s: ['Talk through what you want', 'Cut', 'Style'] },
-  { c: 'cuts', n: "Men's haircut", p: '$30', t: '', d: 'Scissor or clipper cut, tidied at the neck.', f: 'Short to medium styles.', s: ['Quick consultation', 'Cut and neckline tidy', 'Style'] },
-  { c: 'cuts', n: 'Shampoo & blow-dry', p: '$35', t: '', d: 'A wash and a smooth or bouncy blow-dry.', f: 'An event, an interview, or just a good hair day.', s: ['Shampoo', 'Blow-dry', 'Finish'] },
-  { c: 'colour', n: 'Root touch-up + blow-dry', p: '$75', t: '', d: 'Regrowth color matched to your lengths, finished with a blow-dry.', f: 'Covering greys or regrowth.', s: ['Shade match', 'Root color', 'Wash and blow-dry'] },
-  { c: 'colour', n: 'All-over color', p: '$90', t: '', d: 'One shade, roots to ends.', f: 'A complete change or refreshing faded color.', s: ['Shade choice', 'Full application', 'Rinse'] },
-  { c: 'colour', n: 'All-over color + blow-dry', p: '$110', t: '', d: 'All-over color, finished with a blow-dry.', f: 'Leaving with color and style done.', s: ['Shade choice', 'Full application', 'Wash and blow-dry'] },
-  { c: 'colour', n: 'Toner / gloss', p: '$40', t: '', d: 'A sheer color refresh that adds shine.', f: 'Brassy blondes and dull color between appointments.', s: ['Shade choice', 'Toner or gloss at the basin', 'Rinse'] },
-  { c: 'highlights', n: 'Partial highlights', p: '$100', t: '', d: 'Highlights through the top and around the face.', f: 'Adding brightness where it shows most.', s: ['Placement plan', 'Foils', 'Rinse'] },
-  { c: 'highlights', n: 'Full highlights', p: '$140', t: '', d: 'Highlights through the whole head.', f: 'All-over brightness and dimension.', s: ['Placement plan', 'Foils, full head', 'Rinse'] },
-  { c: 'highlights', n: 'Full highlights + toner', p: '$165', t: '', d: 'Full highlights, toned to the shade you want.', f: 'Blondes who want the tone just right.', s: ['Placement plan', 'Foils, full head', 'Toner'] },
-  { c: 'highlights', n: 'Balayage', p: '$150–$200', t: '', d: 'Hand-painted lightness that grows out softly. Price depends on length and thickness.', f: 'Low-maintenance brightness with no hard regrowth line.', s: ['Placement plan', 'Hand-painted lightener', 'Tone and rinse'] },
-  { c: 'highlights', n: 'Money piece', p: '$65–$85', t: '', d: 'Bright face-framing pieces at the front.', f: 'A quick lift around the face.', s: ['Choose the shade', 'Lighten the front sections', 'Tone and rinse'] },
-  { c: 'care', n: 'Hair treatment', p: '$25', t: '', d: 'A conditioning treatment for softer, shinier hair.', f: 'Dry, colored or heat-styled hair.', s: ['Hair check', 'Treatment', 'Rinse'] },
-  { c: 'care', n: 'Eyebrow waxing', p: '$15', t: '', d: 'Brows shaped and tidied with wax.', f: 'Clean, defined brows.', s: ['Agree the shape', 'Wax', 'Soothe'] },
-  { c: 'care', n: 'Upper lip waxing', p: '$10', t: '', d: 'Quick upper lip wax.', f: 'Smooth skin in minutes.', s: ['Wax', 'Soothe'] },
-  { c: 'care', n: 'Chin waxing', p: '$12', t: '', d: 'Quick chin wax.', f: 'Smooth skin in minutes.', s: ['Wax', 'Soothe'] },
-  { c: 'care', n: 'Full face waxing', p: '$35', t: '', d: 'Brows, lip, chin and cheeks in one visit.', f: 'Everything done at once.', s: ['Agree the brow shape', 'Wax', 'Soothe'] }
+  { c: 'cuts', n: "Women's haircut", sq: '7IVFFPSLRH7UETN4LVXL65M7', p: '$50', t: '', d: 'A cut shaped to how your hair falls.', f: 'A reshape or a regular trim.', s: ['Talk through what you want', 'Cut', 'Style'] },
+  { c: 'cuts', n: "Men's haircut", sq: 'AIL633WRY5Y5NBIRDXCMIUCQ', p: '$30', t: '', d: 'Scissor or clipper cut, tidied at the neck.', f: 'Short to medium styles.', s: ['Quick consultation', 'Cut and neckline tidy', 'Style'] },
+  { c: 'cuts', n: 'Shampoo & blow-dry', sq: 'GQZV7DANIZ3SXI6DXE7R7Y3Y', p: '$35', t: '', d: 'A wash and a smooth or bouncy blow-dry.', f: 'An event, an interview, or just a good hair day.', s: ['Shampoo', 'Blow-dry', 'Finish'] },
+  { c: 'colour', n: 'Root touch-up + blow-dry', sq: 'TIW6CJ2IZNMM5WWP6C6K265S', p: '$75', t: '', d: 'Regrowth color matched to your lengths, finished with a blow-dry.', f: 'Covering greys or regrowth.', s: ['Shade match', 'Root color', 'Wash and blow-dry'] },
+  { c: 'colour', n: 'All-over color', sq: 'P4MXZM5P5KFJW7BIHLVHZGTY', p: '$90', t: '', d: 'One shade, roots to ends.', f: 'A complete change or refreshing faded color.', s: ['Shade choice', 'Full application', 'Rinse'] },
+  { c: 'colour', n: 'All-over color + blow-dry', sq: 'YCFTS3TTISD6TEHG536F3DQJ', p: '$110', t: '', d: 'All-over color, finished with a blow-dry.', f: 'Leaving with color and style done.', s: ['Shade choice', 'Full application', 'Wash and blow-dry'] },
+  { c: 'colour', n: 'Toner / gloss', sq: 'YOSYISEBDME5KUINMQQTIHML', p: '$40', t: '', d: 'A sheer color refresh that adds shine.', f: 'Brassy blondes and dull color between appointments.', s: ['Shade choice', 'Toner or gloss at the basin', 'Rinse'] },
+  { c: 'highlights', n: 'Partial highlights', sq: 'SOY57OP66VU54DMJ4KKEMFRG', p: '$100', t: '', d: 'Highlights through the top and around the face.', f: 'Adding brightness where it shows most.', s: ['Placement plan', 'Foils', 'Rinse'] },
+  { c: 'highlights', n: 'Full highlights', sq: 'TCTC2HI3NFEQWMHI3WTO46OP', p: '$140', t: '', d: 'Highlights through the whole head.', f: 'All-over brightness and dimension.', s: ['Placement plan', 'Foils, full head', 'Rinse'] },
+  { c: 'highlights', n: 'Full highlights + toner', sq: 'UXA2TX5GFDGJAFOR5N2A5NEM', p: '$165', t: '', d: 'Full highlights, toned to the shade you want.', f: 'Blondes who want the tone just right.', s: ['Placement plan', 'Foils, full head', 'Toner'] },
+  { c: 'highlights', n: 'Balayage', sq: 'V6JYIRGBVFGO566X47R2GXFE', p: '$150–$200', t: '', d: 'Hand-painted lightness that grows out softly. Price depends on length and thickness.', f: 'Low-maintenance brightness with no hard regrowth line.', s: ['Placement plan', 'Hand-painted lightener', 'Tone and rinse'] },
+  { c: 'highlights', n: 'Money piece', sq: 'M5PTJJLOMBVLRQEOWM5WQ7Q2', p: '$65–$85', t: '', d: 'Bright face-framing pieces at the front.', f: 'A quick lift around the face.', s: ['Choose the shade', 'Lighten the front sections', 'Tone and rinse'] },
+  { c: 'care', n: 'Hair treatment', sq: 'K62CURHP5VL5OJGF54WR2MR7', p: '$25', t: '', d: 'A conditioning treatment for softer, shinier hair.', f: 'Dry, colored or heat-styled hair.', s: ['Hair check', 'Treatment', 'Rinse'] },
+  { c: 'care', n: 'Eyebrow waxing', sq: 'UHFP4SHDLSDEGED7RLPV6WSK', p: '$15', t: '', d: 'Brows shaped and tidied with wax.', f: 'Clean, defined brows.', s: ['Agree the shape', 'Wax', 'Soothe'] },
+  { c: 'care', n: 'Upper lip waxing', sq: 'YBODIOMCUYV67WJI5G7KMAVD', p: '$10', t: '', d: 'Quick upper lip wax.', f: 'Smooth skin in minutes.', s: ['Wax', 'Soothe'] },
+  { c: 'care', n: 'Chin waxing', sq: '2S57G36JJC46UWNPINKGBO5O', p: '$12', t: '', d: 'Quick chin wax.', f: 'Smooth skin in minutes.', s: ['Wax', 'Soothe'] },
+  { c: 'care', n: 'Full face waxing', sq: 'LA4BNAPZ3M4QHKNBZLK7VZOX', p: '$35', t: '', d: 'Brows, lip, chin and cheeks in one visit.', f: 'Everything done at once.', s: ['Agree the brow shape', 'Wax', 'Soothe'] }
 ];
 
 /* =========================================================
@@ -133,15 +134,36 @@ grid.addEventListener('click', e => {
 });
 $('#dClose').onclick = () => drawer.close();
 drawer.addEventListener('click', e => { if (e.target === drawer) drawer.close(); });
+/* booking: opens her Square booking page (in a new tab, straight to the service when we know it);
+   "consult" opens the text-Marta form instead. Square won't run inside an iframe, so no in-page panel. */
+const alt = $('#bookAlt');
+function bookingUrl(name) {
+  const s = SERVICES.find(x => x.n === name);
+  return SITE.booking + '/services' + (s && s.sq ? '/' + s.sq : '');
+}
+function openBooking(name) {
+  if (drawer.open) drawer.close();
+  const url = bookingUrl(name);
+  if (!window.open(url, '_blank', 'noopener')) location.href = url;
+}
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-pick]'); if (!a) return;
-  sel.value = a.dataset.pick; if (drawer.open) drawer.close();
+  const a = e.target.closest('[data-pick], [data-book], a[href="#book"]'); if (!a || a.closest('#bookAlt')) return;
+  const pick = a.dataset.pick;
+  if (pick === 'consult' || !SITE.booking) {
+    e.preventDefault(); if (drawer.open) drawer.close();
+    if (pick) sel.value = pick;
+    alt.open = true;
+    $('#book').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    return;
+  }
+  e.preventDefault();
+  openBooking(pick);
 });
 
 /* =========================================================
    4. booking form
    ========================================================= */
-const form = $('#book'), msg = $('#formMsg');
+const form = $('#bookForm'), msg = $('#formMsg');
 form.addEventListener('submit', e => {
   e.preventDefault();
   let bad = null;

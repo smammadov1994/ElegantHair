@@ -282,7 +282,17 @@ body.menu-open .nav{color:var(--paper);background:none;box-shadow:none;transform
 .field small{color:#9B3F1F;font-size:13px}
 .field.is-err input,.field.is-err select{border-bottom-color:#9B3F1F}
 .form__msg{font-size:14px;color:var(--muted);min-height:1.4em}
-
+/* booking card + Square panel */
+.bookcard{border:1px solid var(--ink);padding:clamp(22px,2.6vw,40px);background:var(--card);scroll-margin-top:100px}
+.bookcard__p{color:var(--muted);margin:14px 0 18px;max-width:46ch}
+.bookcard__list{margin:0 0 26px;padding:0;list-style:none}
+.bookcard__list li{position:relative;padding:10px 0 10px 22px;border-top:1px solid var(--line);font-size:15px}
+.bookcard__list li::before{content:"";position:absolute;left:0;top:18px;width:8px;height:8px;border-radius:50%;background:var(--clay)}
+.bookcard__alt{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.bookcard__alt summary{cursor:pointer;font-size:14px;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.bookcard__alt summary::-webkit-details-marker{display:none}
+.bookcard__alt .form{border:0;padding:20px 0 0;background:none}
+.bookcard__alt .form__h{font-size:18px}
 /* =========================================================
    FOOTER
    ========================================================= */
