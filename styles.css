@@ -355,7 +355,7 @@ body.menu-open .nav{color:var(--paper);background:none;box-shadow:none;transform
   .grid>*{flex:0 0 66vw;scroll-snap-align:start;grid-column:auto!important}
   .grid>.tile{flex-basis:78vw;min-height:0}
   .story__media{max-height:70vh}
-  .visit1__media{top:0;height:42svh;z-index:3;margin-inline:calc(var(--pad)*-1)}
+  .visit1__media{top:64px;height:42svh;z-index:3;margin-inline:calc(var(--pad)*-1)}
   .visit1__steps{padding-top:28px}
   .step{grid-template-columns:44px 1fr;min-height:34vh;align-content:center}
   .space__in{grid-template-columns:repeat(6,1fr);column-gap:14px}

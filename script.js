@@ -242,7 +242,7 @@ steps.forEach(s => stepIO.observe(s));
    7. scroll-driven motion
    ========================================================= */
 const nav = $('#nav'), bar = $('#bar'), heroMedia = $('[data-hero-media]'), heroTitle = $('.hero__title');
-const hs = $('[data-hscroll]'), track = $('[data-htrack]'), par = $$('[data-parallax]'), bookSec = $('#visit');
+const hs = $('[data-hscroll]'), track = $('[data-htrack]'), par = $$('[data-parallax]'), bookSec = $('#visit'), v1 = $('.visit1');
 let lastY = 0, vh = innerHeight, ticking = false, hDist = 0, vel = 0;
 
 function measure() {
@@ -254,7 +254,8 @@ function update() {
   ticking = false;
   const y = scrollY; vel = y - lastY;
   nav.classList.toggle('is-solid', y > vh - 90);
-  nav.classList.toggle('is-hidden', y > vh && vel > 0 && !document.body.classList.contains('menu-open'));
+  const v1r = v1.getBoundingClientRect(), inV1 = !wide.matches && v1r.top < vh && v1r.bottom > 0;
+  nav.classList.toggle('is-hidden', y > vh && vel > 0 && !inV1 && !document.body.classList.contains('menu-open'));
   if (vel < 0) nav.classList.remove('is-hidden');
   bar.classList.toggle('is-on', y > vh * 0.7 && bookSec.getBoundingClientRect().top > vh * 0.6);
   lastY = y;
