@@ -247,8 +247,7 @@ let lastY = 0, vh = innerHeight, ticking = false, hDist = 0, vel = 0;
 
 function measure() {
   vh = innerHeight; fit();
-  if (wide.matches) { hDist = Math.max(0, track.scrollWidth - innerWidth); hs.style.height = (vh + hDist) + 'px'; }
-  else { hs.style.height = ''; track.style.transform = ''; }
+  hDist = Math.max(0, track.scrollWidth - innerWidth); hs.style.height = (vh + hDist + vh * 0.4) + 'px';
   update();
 }
 function update() {
@@ -260,10 +259,8 @@ function update() {
   bar.classList.toggle('is-on', y > vh * 0.7 && bookSec.getBoundingClientRect().top > vh * 0.6);
   lastY = y;
 
-  if (wide.matches) {
-    const r = hs.getBoundingClientRect();
-    track.style.transform = `translate3d(${-clamp(-r.top / (r.height - vh)) * hDist}px,0,0)`;
-  }
+  { const r = hs.getBoundingClientRect();
+    track.style.transform = `translate3d(${-clamp((-r.top - vh * 0.2) / hDist) * hDist}px,0,0)`; }
   if (calm) return;
   if (y < vh * 1.2) {
     heroMedia.style.transform = `translate3d(0,${y * 0.1}px,0)`;
@@ -281,7 +278,8 @@ function update() {
   });
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-addEventListener('resize', measure);
+let lastW = innerWidth;
+addEventListener('resize', () => { if (wide.matches || innerWidth !== lastW) { lastW = innerWidth; measure(); } });
 
 /* marquee: drifts on its own, leans into the scroll direction */
 const mq = $('[data-marquee]'); let mx = 0, dir = -1;
