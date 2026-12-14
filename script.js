@@ -16,14 +16,13 @@ const FALLBACK = { name: 'Her Name', salon: 'Salon Name', street: 'Street name',
 
 /* Services and prices from her list (Dec 2026). sq = the service's id on her Square booking page. */
 const CATS = [
-  { id: 'cuts', name: 'Cuts', slot: '05', file: '05-cat-cuts.jpg', label: 'Category · cuts', blurb: 'Haircuts for women and men, and a shampoo and blow-dry on its own.' },
+  { id: 'cuts', name: 'Cuts', slot: '05', file: '05-cat-cuts.jpg', label: 'Category · cuts', blurb: 'Haircuts shaped to how your hair falls, and a shampoo and blow-dry on its own.' },
   { id: 'colour', name: 'Color', slot: '06', file: '06-cat-colour.jpg', label: 'Category · color', blurb: 'Root touch-ups, all-over color and a gloss to refresh it between appointments.' },
   { id: 'highlights', name: 'Highlights', slot: '07', file: '10-work-balayage.jpg', label: 'Category · highlights', blurb: 'Foils, balayage and a face-framing money piece, toned to suit you.' },
   { id: 'care', name: 'Care & wax', slot: '08', file: '08-cat-care.jpg', label: 'Category · care & waxing', blurb: 'A conditioning treatment for your hair, and quick facial waxing.' }
 ];
 const SERVICES = [
   { c: 'cuts', n: "Women's haircut", sq: '7IVFFPSLRH7UETN4LVXL65M7', p: '$50', t: '', d: 'A cut shaped to how your hair falls.', f: 'A reshape or a regular trim.', s: ['Talk through what you want', 'Cut', 'Style'] },
-  { c: 'cuts', n: "Men's haircut", sq: 'AIL633WRY5Y5NBIRDXCMIUCQ', p: '$30', t: '', d: 'Scissor or clipper cut, tidied at the neck.', f: 'Short to medium styles.', s: ['Quick consultation', 'Cut and neckline tidy', 'Style'] },
   { c: 'cuts', n: 'Shampoo & blow-dry', sq: 'GQZV7DANIZ3SXI6DXE7R7Y3Y', p: '$35', t: '', d: 'A wash and a smooth or bouncy blow-dry.', f: 'An event, an interview, or just a good hair day.', s: ['Shampoo', 'Blow-dry', 'Finish'] },
   { c: 'colour', n: 'Root touch-up + blow-dry', sq: 'TIW6CJ2IZNMM5WWP6C6K265S', p: '$75', t: '', d: 'Regrowth color matched to your lengths, finished with a blow-dry.', f: 'Covering greys or regrowth.', s: ['Shade match', 'Root color', 'Wash and blow-dry'] },
   { c: 'colour', n: 'All-over color', sq: 'P4MXZM5P5KFJW7BIHLVHZGTY', p: '$90', t: '', d: 'One shade, roots to ends.', f: 'A complete change or refreshing faded color.', s: ['Shade choice', 'Full application', 'Rinse'] },
